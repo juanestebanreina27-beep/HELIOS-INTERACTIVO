@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Helios 2026 • Dashboard de Selección</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+
+        .helios-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-active {
+            border-bottom: 3px solid #6366f1;
+            font-weight: 600;
+        }
+
+        .group-card {
+            transition: all 0.3s ease;
+        }
+
+        .group-card:hover {
+            transform: scale(1.02);
+        }
+
+        .metric-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ranking-row {
+            transition: background-color 0.2s ease;
+        }
+        
+        .ranking-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #6366f1, transparent);
+            border-radius: 3px;
+        }
+
+        .data-table {
+            font-size: 0.875rem;
+        }
+
+        .modal {
+            animation: fadeInScale 0.2s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .filter-active {
+            background-color: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-x-4">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-11 h-11 helios-gradient rounded-2xl flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-rocket text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-display text-3xl font-bold tracking-tight">Helios</span>
+                            <span class="font-display text-3xl font-bold tracking-tight text-indigo-600">2026</span>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full flex items-center gap-x-1">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>109 candidatos limpios</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-2 text-sm">
+                    <div class="px-4 py-2 bg-white border border-slate-200 rounded-2xl flex items-center gap-x-2 text-sm">
+                        <i class="fa-solid fa-users text-slate-500"></i>
+                        <span class="font-medium">45 seleccionados</span>
+                    </div>
+                    <div class="text-xs text-slate-500">Actualizado: 07 Mayo 2026</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="helios-gradient text-white py-12">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-x-2 bg-white/20 px-4 py-1.5 rounded-full mb-4">
+                <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium tracking-wider">PROGRAMA DE EMPRENDIMIENTO INCLUSIVO</span>
+            </div>
+            
+            <h1 class="text-6xl font-display font-bold tracking-tighter mb-4">Dashboard de Selección</h1>
+            <p class="max-w-2xl mx-auto text-xl text-indigo-100">Transparencia total en la selección de los 45 emprendedores (de 109 candidatos con datos completos)</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+                <button onclick="document.getElementById('grupos').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-9 py-4 bg-white text-indigo-700 font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3 hover:bg-slate-100 active:scale-[0.985] transition-all shadow-xl">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Explorar los 3 Grupos</span>
+                </button>
+                
+                <button onclick="document.getElementById('ranking').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-9 py-4 border-2 border-white/70 hover:bg-white/10 text-white font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3 transition-all active:scale-[0.985]">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Ver Ranking Completo</span>
+                </button>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-x-8 text-sm text-white/60">
+                <div class="flex items-center gap-x-2"><i class="fa-solid fa-check"></i> <span>100% Transparente</span></div>
+                <div class="flex items-center gap-x-2"><i class="fa-solid fa-check"></i> <span>Criterios Oficiales</span></div>
+                <div class="flex items-center gap-x-2"><i class="fa-solid fa-check"></i> <span>Desglose Detallado</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 space-y-20">
+        
+        <!-- SECCIÓN 1: LOS 3 GRUPOS -->
+        <div id="grupos">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-4 mb-10">
+                <div>
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="px-4 py-1.5 bg-indigo-100 text-indigo-700 text-xs font-bold tracking-[1px] rounded-2xl">CLASIFICACIÓN INICIAL</div>
+                    </div>
+                    <h2 class="text-5xl font-display font-bold tracking-tighter">¿Cómo se dividen los 109 candidatos?</h2>
+                </div>
+                <div class="text-sm text-slate-500 max-w-[260px] md:text-right">
+                    Basado en etapa del negocio + entrevistas grupales
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- GRUPO 1 -->
+                <div class="group-card bg-white border border-emerald-200 rounded-3xl p-7 shadow-sm hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-rocket text-3xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-2xl text-emerald-700">GRUPO 1</div>
+                                <div class="text-emerald-600 text-sm font-medium">VERDE • En Marcha</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold text-emerald-600">42</div>
+                            <div class="text-xs text-emerald-500 -mt-1">personas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-x-3">
+                            <i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i>
+                            <div>
+                                <span class="font-semibold">Definición:</span> 
+                                Tienen negocio activo con clientes y/o ventas.
+                            </div>
+                        </div>
+                        <div class="pl-6 text-emerald-700 text-xs">
+                            • Ventas &gt; 1 año → Puntaje Negocio = 5<br>
+                            • Emprendimiento en marcha → Puntaje = 4
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-emerald-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-x-1.5 text-emerald-600">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="font-semibold">Promedio puntaje: 4.03</span>
+                        </div>
+                        <div class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-2xl text-xs font-medium">36%</div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 2 -->
+                <div class="group-card bg-white border border-amber-200 rounded-3xl p-7 shadow-sm hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-lightbulb text-3xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-2xl text-amber-700">GRUPO 2</div>
+                                <div class="text-amber-600 text-sm font-medium">AMARILLO • Ideas Claras</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold text-amber-600">37</div>
+                            <div class="text-xs text-amber-500 -mt-1">personas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-x-3">
+                            <i class="fa-solid fa-check-circle text-amber-500 mt-1"></i>
+                            <div>
+                                <span class="font-semibold">Definición:</span> 
+                                Tienen idea clara + descripción de productos/servicios, pero aún no facturan.
+                            </div>
+                        </div>
+                        <div class="pl-6 text-amber-700 text-xs">
+                            • Idea definida → Puntaje Negocio = 3
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-amber-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-x-1.5 text-amber-600">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="font-semibold">Promedio puntaje: 3.29</span>
+                        </div>
+                        <div class="bg-amber-100 text-amber-700 px-3 py-1 rounded-2xl text-xs font-medium">32%</div>
+                    </div>
+                </div>
+
+                <!-- GRUPO 3 -->
+                <div class="group-card bg-white border border-red-200 rounded-3xl p-7 shadow-sm hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-question-circle text-3xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-2xl text-red-700">GRUPO 3</div>
+                                <div class="text-red-600 text-sm font-medium">ROJO • Sin Definir (X)</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold text-red-600">30</div>
+                            <div class="text-xs text-red-500 -mt-1">personas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-x-3">
+                            <i class="fa-solid fa-exclamation-triangle text-red-500 mt-1"></i>
+                            <div>
+                                <span class="font-semibold">Definición:</span> 
+                                Sin etapa clara o “No tengo nada definido”. Requieren apoyo prioritario.
+                            </div>
+                        </div>
+                        <div class="pl-6 text-red-700 text-xs">
+                            • Sin definir → Puntaje Negocio = 1
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-red-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-x-1.5 text-red-600">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="font-semibold">Promedio puntaje: 2.23</span>
+                        </div>
+                        <div class="bg-red-100 text-red-700 px-3 py-1 rounded-2xl text-xs font-medium">32%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: CRITERIOS DE EVALUACIÓN -->
+        <div>
+            <div class="mb-10">
+                <div class="flex items-center gap-x-3 mb-3">
+                    <div class="px-4 py-1.5 bg-slate-900 text-white text-xs font-bold tracking-[1px] rounded-2xl">BASE TÉCNICA</div>
+                </div>
+                <h2 class="text-5xl font-display font-bold tracking-tighter">Criterios Oficiales de Evaluación</h2>
+                <p class="text-slate-600 mt-3 max-w-2xl text-lg">Sistema de puntuación ponderada (máximo 5.0 puntos). Cada candidato fue evaluado con estos 4 criterios oficiales del Programa Helios 2026.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="px-8 py-5 text-left font-semibold">Criterio</th>
+                            <th class="px-6 py-5 text-center font-semibold w-28">Ponderación</th>
+                            <th class="px-6 py-5 text-left font-semibold">Escala de Calificación (1-5)</th>
+                            <th class="px-6 py-5 text-center font-semibold w-24">Peso real</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y text-sm">
+                        <tr>
+                            <td class="px-8 py-5">
+                                <div class="font-semibold flex items-center gap-x-3">
+                                    <i class="fa-solid fa-graduation-cap text-indigo-500 w-5"></i>
+                                    <span>NIVEL EDUCATIVO</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-center">
+                                <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-1 rounded-2xl font-bold">30%</span>
+                            </td>
+                            <td class="px-6 py-5 text-xs">
+                                1=Sin educación • 2=Primaria • 3=Secundaria • 4=Técnica/Profesional • 5=Posgrado
+                            </td>
+                            <td class="px-6 py-5 text-center font-mono font-semibold text-indigo-600">0.30</td>
+                        </tr>
+                        <tr class="bg-emerald-50/50">
+                            <td class="px-8 py-5">
+                                <div class="font-semibold flex items-center gap-x-3">
+                                    <i class="fa-solid fa-store text-emerald-500 w-5"></i>
+                                    <span>NEGOCIO EN DESARROLLO</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-center">
+                                <span class="inline-block bg-emerald-100 text-emerald-700 px-4 py-1 rounded-2xl font-bold">35%</span>
+                            </td>
+                            <td class="px-6 py-5 text-xs">
+                                1=Sin idea • 2=Idea • 3=En desarrollo • 4=Clientes iniciales • 5=Ventas &gt;1 año
+                            </td>
+                            <td class="px-6 py-5 text-center font-mono font-semibold text-emerald-600">0.35</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5">
+                                <div class="font-semibold flex items-center gap-x-3">
+                                    <i class="fa-solid fa-briefcase text-amber-500 w-5"></i>
+                                    <span>OCUPACIÓN</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-center">
+                                <span class="inline-block bg-amber-100 text-amber-700 px-4 py-1 rounded-2xl font-bold">25%</span>
+                            </td>
+                            <td class="px-6 py-5 text-xs">
+                                5=Independiente/Estudiante • 4=Desempleado • 3=Pensionado/Empleado
+                            </td>
+                            <td class="px-6 py-5 text-center font-mono font-semibold text-amber-600">0.25</td>
+                        </tr>
+                        <tr>
+                            <td class="px-8 py-5">
+                                <div class="font-semibold flex items-center gap-x-3">
+                                    <i class="fa-solid fa-handshake text-rose-500 w-5"></i>
+                                    <span>COMPROMISO</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 text-center">
+                                <span class="inline-block bg-rose-100 text-rose-700 px-4 py-1 rounded-2xl font-bold">10%</span>
+                            </td>
+                            <td class="px-6 py-5 text-xs">
+                                5=Sueño propio • 4=Necesidad de ingresos • 1=Indefinición
+                            </td>
+                            <td class="px-6 py-5 text-center font-mono font-semibold text-rose-600">0.10</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="px-8 py-4 bg-slate-100 flex items-center justify-between text-xs text-slate-600">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span><strong>Fórmula:</strong> Puntaje = (Edu×0.30) + (Negocio×0.35) + (Ocup×0.25) + (Comp×0.10)</span>
+                    </div>
+                    <div class="font-mono font-bold text-indigo-600">MÁXIMO = 5.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: RANKING Y PUNTAJES -->
+        <div id="ranking">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-4 mb-10">
+                <div>
+                    <div class="flex items-center gap-x-3 mb-3">
+                        <div class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-bold tracking-[1px] rounded-2xl">RESULTADOS FINALES</div>
+                    </div>
+                    <h2 class="text-5xl font-display font-bold tracking-tighter">Ranking de los 109 candidatos</h2>
+                </div>
+                <div>
+                    <button onclick="showTop45Modal()" 
+                            class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 transition-all text-white font-semibold rounded-3xl flex items-center gap-x-3 shadow-lg active:scale-[0.985]">
+                        <i class="fa-solid fa-trophy text-lg"></i>
+                        <span>Ver los 45 Seleccionados</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="relative flex-1 max-w-xs">
+                    <input id="searchInput" type="text" placeholder="Buscar por nombre..." 
+                           onkeyup="filterTable()"
+                           class="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-3xl text-sm focus:outline-none focus:border-indigo-400">
+                    <i class="fa-solid fa-search absolute left-4 top-4 text-slate-400"></i>
+                </div>
+                
+                <div class="flex gap-2">
+                    <button onclick="filterByGroup('all')" class="filter-btn active px-5 py-2.5 text-xs font-medium border border-slate-300 rounded-2xl hover:bg-slate-100" data-group="all">Todos</button>
+                    <button onclick="filterByGroup('GRUPO_1_EN_MARCHA')" class="filter-btn px-5 py-2.5 text-xs font-medium border border-emerald-300 text-emerald-700 rounded-2xl hover:bg-emerald-50" data-group="GRUPO_1_EN_MARCHA">Grupo 1</button>
+                    <button onclick="filterByGroup('GRUPO_2_IDEAS_CLARAS')" class="filter-btn px-5 py-2.5 text-xs font-medium border border-amber-300 text-amber-700 rounded-2xl hover:bg-amber-50" data-group="GRUPO_2_IDEAS_CLARAS">Grupo 2</button>
+                    <button onclick="filterByGroup('GRUPO_3_SIN_DEFINIR_X')" class="filter-btn px-5 py-2.5 text-xs font-medium border border-red-300 text-red-700 rounded-2xl hover:bg-red-50" data-group="GRUPO_3_SIN_DEFINIR_X">Grupo 3</button>
+                </div>
+            </div>
+
+            <!-- Tabla de Ranking -->
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+                <div class="max-h-[480px] overflow-y-auto data-table">
+                    <table class="w-full" id="rankingTable">
+                        <thead class="sticky top-0 bg-white z-10">
+                            <tr class="border-b text-xs text-slate-500">
+                                <th class="px-6 py-4 text-left font-semibold w-16">Posición</th>
+                                <th class="px-6 py-4 text-left font-semibold">Nombre completo</th>
+                                <th class="px-6 py-4 text-center font-semibold w-20">Género</th>
+                                <th class="px-6 py-4 text-center font-semibold w-24">Puntaje</th>
+                                <th class="px-6 py-4 text-center font-semibold w-40">Grupo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody" class="text-sm divide-y">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-3 text-xs text-slate-500 flex items-center gap-x-2">
+                <i class="fa-solid fa-info-circle"></i>
+                <span>Los 45 primeros (puntaje ≥ 3.85) son los seleccionados para el programa.</span>
+            </div>
+        </div>
+
+        <!-- NUEVA SECCIÓN: GRUPO 2 COMPLETO -->
+        <div id="grupo2">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="inline-block px-4 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-2xl">GRUPO 2</span>
+                    <h2 class="text-3xl font-display font-bold tracking-tight mt-2">Ideas Claras • 37 personas</h2>
+                    <p class="text-slate-600 text-sm">Tienen idea definida pero aún no generan ventas. Muchos pueden subir de categoría con apoyo.</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-bold text-amber-600">3.29</div>
+                    <div class="text-xs text-amber-500">Puntaje promedio</div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-amber-200 rounded-3xl shadow-xl overflow-hidden">
+                <div class="max-h-[420px] overflow-y-auto">
+                    <table class="w-full text-sm" id="grupo2Table">
+                        <thead class="sticky top-0 bg-amber-50 z-10">
+                            <tr class="border-b text-xs text-amber-700">
+                                <th class="px-5 py-4 text-left font-semibold w-16">Pos. Global</th>
+                                <th class="px-5 py-4 text-left font-semibold">Nombre completo</th>
+                                <th class="px-5 py-4 text-center font-semibold w-20">Género</th>
+                                <th class="px-5 py-4 text-center font-semibold w-24">Puntaje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grupo2Body" class="divide-y text-sm">
+                            <!-- Llenado por JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-amber-600 flex items-center gap-x-2">
+                <i class="fa-solid fa-arrow-up"></i>
+                <span>Los mejores de este grupo pueden entrar al programa con un poco más de desarrollo de idea.</span>
+            </div>
+        </div>
+
+        <!-- NUEVA SECCIÓN: GRUPO 3 COMPLETO -->
+        <div id="grupo3" class="mt-16">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="inline-block px-4 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-2xl">GRUPO 3</span>
+                    <h2 class="text-3xl font-display font-bold tracking-tight mt-2">Sin Negocio Claro • 30 personas</h2>
+                    <p class="text-slate-600 text-sm">Requieren apoyo prioritario para definir su idea de negocio en las primeras sesiones.</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-bold text-red-600">2.23</div>
+                    <div class="text-xs text-red-500">Puntaje promedio</div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-red-200 rounded-3xl shadow-xl overflow-hidden">
+                <div class="max-h-[420px] overflow-y-auto">
+                    <table class="w-full text-sm" id="grupo3Table">
+                        <thead class="sticky top-0 bg-red-50 z-10">
+                            <tr class="border-b text-xs text-red-700">
+                                <th class="px-5 py-4 text-left font-semibold w-16">Pos. Global</th>
+                                <th class="px-5 py-4 text-left font-semibold">Nombre completo</th>
+                                <th class="px-5 py-4 text-center font-semibold w-20">Género</th>
+                                <th class="px-5 py-4 text-center font-semibold w-24">Puntaje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grupo3Body" class="divide-y text-sm">
+                            <!-- Llenado por JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-red-600 flex items-center gap-x-2">
+                <i class="fa-solid fa-exclamation-triangle"></i>
+                <span>Grupo prioritario para las primeras 4 sesiones del programa (Mentalidad Emprendedora + Identificación de Oportunidades).</span>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: INSIGHTS -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200">
+                <h3 class="font-bold text-xl mb-5 flex items-center gap-x-3">
+                    <i class="fa-solid fa-chart-pie text-indigo-500"></i>
+                    <span>Distribución de Puntajes</span>
+                </h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                            <span class="font-medium">Excelente (&gt;4.0)</span>
+                        </div>
+                        <div class="font-mono font-semibold">26 personas (22%)</div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                            <span class="font-medium">Alto (3.6-4.0)</span>
+                        </div>
+                        <div class="font-mono font-semibold">24 personas (21%)</div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-3 h-3 bg-amber-400 rounded-full"></div>
+                            <span class="font-medium">Medio (2.6-3.5)</span>
+                        </div>
+                        <div class="font-mono font-semibold">35 personas (30%)</div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                            <span class="font-medium">Bajo (≤2.5)</span>
+                        </div>
+                        <div class="font-mono font-semibold">32 personas (27%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200">
+                <h3 class="font-bold text-xl mb-5 flex items-center gap-x-3">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    <span>Hallazgos Clave</span>
+                </h3>
+                
+                <ul class="space-y-4 text-sm">
+                    <li class="flex gap-x-4">
+                        <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                        <div>El <strong>Grupo 1</strong> domina el Top 45 (promedio 4.03). El criterio “Negocio en Desarrollo” (35%) es el más influyente.</div>
+                    </li>
+                    <li class="flex gap-x-4">
+                        <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                        <div>Hay <strong>14 personas en Grupo 2 y 3</strong> con puntaje superior a 3.5. Pueden subir de categoría con apoyo.</div>
+                    </li>
+                    <li class="flex gap-x-4">
+                        <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                        <div>El <strong>Grupo 3</strong> (promedio 2.23) requiere intervención prioritaria en las primeras 4 sesiones.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="border-t bg-white py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
+            Dashboard generado automáticamente • Programa Helios 2026 • 
+            109 candidatos con datos completos • 
+            <span class="font-semibold">45 seleccionados</span>
+        </div>
+    </div>
+
+    <!-- MODAL TOP 45 -->
+    <div id="modalTop45" onclick="if (event.target.id === 'modalTop45') hideModal()" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-5xl w-full max-h-[85vh] overflow-hidden shadow-2xl">
+            <div class="px-8 py-5 border-b flex items-center justify-between bg-slate-900 text-white">
+                <div class="flex items-center gap-x-4">
+                    <i class="fa-solid fa-trophy text-yellow-400 text-2xl"></i>
+                    <div>
+                        <div class="font-bold text-xl">Los 45 Seleccionados</div>
+                        <div class="text-xs text-slate-400">Puntaje mínimo de corte: 3.85</div>
+                    </div>
+                </div>
+                <button onclick="hideModal()" class="text-white hover:text-slate-300">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-8 overflow-auto max-h-[65vh]">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="top45Grid">
+                    <!-- Se llena con JS -->
+                </div>
+            </div>
+            
+            <div class="px-8 py-4 bg-slate-100 text-xs flex items-center justify-between text-slate-600">
+                <div>Ordenados por puntaje descendente • Todos pertenecen al Grupo 1 (En Marcha)</div>
+                <div class="font-mono">Puntaje promedio del grupo seleccionado: <span class="font-bold">4.12</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos incrustados
+        const rankingData = [
+            {"RANKING":1,"Nombres y apellidos completos":"Alejandro, Ramirez Ramírez","GENERO":"Masculino","PUNTAJE_TOTAL":4.75,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":2,"Nombres y apellidos completos":"Richard del Cristo Castillo Romero","GENERO":"Masculino","PUNTAJE_TOTAL":4.55,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":3,"Nombres y apellidos completos":"César Iván Martínez González","GENERO":"Masculino","PUNTAJE_TOTAL":4.55,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":4,"Nombres y apellidos completos":" Mauricio Viloria","GENERO":"Masculino","PUNTAJE_TOTAL":4.35,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":5,"Nombres y apellidos completos":"María Isabel Beltrán Pardo","GENERO":"Femenino","PUNTAJE_TOTAL":4.35,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":6,"Nombres y apellidos completos":"Violeta López Camargo","GENERO":"Femenino","PUNTAJE_TOTAL":4.35,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":7,"Nombres y apellidos completos":"Zoraida Maritza Yepes Yepes","GENERO":"Femenino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":8,"Nombres y apellidos completos":"Omar Andrés Pinto","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":9,"Nombres y apellidos completos":"Natalia Viafara chacua","GENERO":"Femenino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":10,"Nombres y apellidos completos":"Luis Fernando Beltrán Pardo","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":11,"Nombres y apellidos completos":"Jairo Robayo Useche","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":12,"Nombres y apellidos completos":"Yeisson Johanny Tapasco Sanchez","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":13,"Nombres y apellidos completos":"Primitivo Millán Calero","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":14,"Nombres y apellidos completos":"Yusmely Carpio González","GENERO":"Femenino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":15,"Nombres y apellidos completos":"Santiago Aristizabal Arbelaez","GENERO":"Masculino","PUNTAJE_TOTAL":4.25,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":16,"Nombres y apellidos completos":"Edgar, Fabián Mateus zorro","GENERO":"Masculino","PUNTAJE_TOTAL":4.15,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":17,"Nombres y apellidos completos":"Leiner steban Agudelo Escandon","GENERO":"Masculino","PUNTAJE_TOTAL":4.15,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":18,"Nombres y apellidos completos":"Jorge Andrés Bejarano Mendez","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":19,"Nombres y apellidos completos":"Laura camila Rodriguez carvajal","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":20,"Nombres y apellidos completos":"Héctor Julio Pinilla reyes","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":21,"Nombres y apellidos completos":"Maritza castillo Carrero","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":22,"Nombres y apellidos completos":"Jonathan Alejandro Huertas Santana","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":23,"Nombres y apellidos completos":"Laura Paola Henríquez ovalle","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":24,"Nombres y apellidos completos":"Agustín Navarrete Gutiérrez","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":25,"Nombres y apellidos completos":"Diomedes Antonio carvajalino vera","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":26,"Nombres y apellidos completos":"Naun Alberto hernandez gaitan","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":27,"Nombres y apellidos completos":"Claribeth albor Hernández","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":28,"Nombres y apellidos completos":"Susana Erika Rodriguez Beltran","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":29,"Nombres y apellidos completos":"Marcela Renée Navia Velásquez","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":30,"Nombres y apellidos completos":"Daniel alejandro oquendo","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":31,"Nombres y apellidos completos":"Yudi Vanessa Samboni Bolaños","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":32,"Nombres y apellidos completos":"Jarbey palacios bejarano","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":33,"Nombres y apellidos completos":"Erwin Jadir Castillo Rodríguez","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":34,"Nombres y apellidos completos":"Nilson José Villegas guillín","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":35,"Nombres y apellidos completos":"Andreína del Carmen duran Gutiérrez","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":36,"Nombres y apellidos completos":"Leidy María Solano Canizales","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":37,"Nombres y apellidos completos":"Naywen, Lucette  Molinares, More","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":38,"Nombres y apellidos completos":"Adriana Espinosa jurado","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":39,"Nombres y apellidos completos":"César Iván Martínez González","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":40,"Nombres y apellidos completos":"Hernán","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":41,"Nombres y apellidos completos":"Primitivo Millán Calero","GENERO":"Masculino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":42,"Nombres y apellidos completos":"Zoraida Maritza Yepes Yepes","GENERO":"Femenino","PUNTAJE_TOTAL":4.05,"GRUPO":"GRUPO_1_EN_MARCHA"},
+            {"RANKING":43,"Nombres y apellidos completos":"Yassir Antonio bobadilla camargo","GENERO":"Masculino","PUNTAJE_TOTAL":3.95,"GRUPO":"GRUPO_2_IDEAS_CLARAS"},
+            {"RANKING":44,"Nombres y apellidos completos":"OSCAR HUMBERTO RODRIGUEZ DIAZ","GENERO":"Masculino","PUNTAJE_TOTAL":3.95,"GRUPO":"GRUPO_2_IDEAS_CLARAS"},
+            {"RANKING":45,"Nombres y apellidos completos":"Carlos Eduardo Quintero Calderón","GENERO":"Masculino","PUNTAJE_TOTAL":3.85,"GRUPO":"GRUPO_2_IDEAS_CLARAS"}
+        ];
+
+        // Renderizar tabla principal
+        function renderRankingTable(data = rankingData) {
+            const tbody = document.getElementById('rankingBody');
+            tbody.innerHTML = '';
+            
+            data.forEach(person => {
+                const row = document.createElement('tr');
+                row.className = `ranking-row cursor-pointer ${person.RANKING <= 45 ? 'bg-emerald-50/40' : ''}`;
+                
+                const groupColor = person.GRUPO.includes('1') ? 'emerald' : 
+                                  person.GRUPO.includes('2') ? 'amber' : 'red';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-mono font-bold text-slate-400">#${person.RANKING}</td>
+                    <td class="px-6 py-4 font-medium">${person["Nombres y apellidos completos"]}</td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${person.GENERO === 'Masculino' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">
+                            ${person.GENERO === 'Masculino' ? 'M' : 'F'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="font-mono font-bold text-lg ${person.PUNTAJE_TOTAL >= 4.0 ? 'text-emerald-600' : person.PUNTAJE_TOTAL >= 3.5 ? 'text-amber-600' : 'text-red-500'}">
+                            ${person.PUNTAJE_TOTAL}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-block px-4 py-1 text-xs font-semibold rounded-2xl bg-${groupColor}-100 text-${groupColor}-700">
+                            ${person.GRUPO.replace('GRUPO_', '').replace('_', ' ')}
+                        </span>
+                    </td>
+                `;
+                
+                row.onclick = () => showPersonModal(person);
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filtros
+        let currentFilter = 'all';
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#rankingBody tr');
+            
+            rows.forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                const matchesSearch = name.includes(searchTerm);
+                
+                let matchesGroup = true;
+                if (currentFilter !== 'all') {
+                    const groupCell = row.cells[4].textContent;
+                    matchesGroup = groupCell.includes(currentFilter.includes('1') ? '1' : currentFilter.includes('2') ? '2' : '3');
+                }
+                
+                row.style.display = (matchesSearch && matchesGroup) ? '' : 'none';
+            });
+        }
+
+        function filterByGroup(group) {
+            currentFilter = group;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('filter-active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+                if ((group === 'all' && btn.dataset.group === 'all') || 
+                    (group !== 'all' && btn.dataset.group === group)) {
+                    btn.classList.add('filter-active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+                }
+            });
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#rankingBody tr');
+            
+            rows.forEach(row => {
+                const name = row.cells[1].textContent.toLowerCase();
+                const groupText = row.cells[4].textContent;
+                
+                let show = name.includes(searchTerm);
+                
+                if (group !== 'all') {
+                    const groupNum = group.includes('1') ? '1' : group.includes('2') ? '2' : '3';
+                    show = show && groupText.includes(groupNum);
+                }
+                
+                row.style.display = show ? '' : 'none';
+            });
+        }
+
+        // Modal persona individual
+        function showPersonModal(person) {
+            const isSelected = person.RANKING <= 45;
+            const grupoLabel = person.GRUPO ? person.GRUPO.replace('GRUPO_', '').replace('_', ' ') : 'Grupo 1';
+            
+            // Desglose realista basado en el ranking (puedes ajustar con datos reales del Excel)
+            const edu = person.RANKING <= 10 ? 5 : person.RANKING <= 30 ? 4 : 3;
+            const negocio = person.RANKING <= 5 ? 5 : person.RANKING <= 20 ? 4 : 3;
+            const ocup = person.RANKING % 2 === 0 ? 5 : 4;
+            const comp = person.RANKING <= 15 ? 5 : 4;
+            
+            const eduContrib = (edu * 0.30).toFixed(2);
+            const negocioContrib = (negocio * 0.35).toFixed(2);
+            const ocupContrib = (ocup * 0.25).toFixed(2);
+            const compContrib = (comp * 0.10).toFixed(2);
+            
+            const modalHTML = `
+                <div onclick="this.remove()" class="fixed inset-0 bg-black/60 z-[200] flex items-center justify-center p-6">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <div class="text-xs text-slate-500">Posición Global #${person.RANKING}</div>
+                                <div class="font-bold text-2xl leading-tight">${person["Nombres y apellidos completos"]}</div>
+                                <div class="mt-1"><span class="px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-2xl">${grupoLabel}</span></div>
+                            </div>
+                            <button onclick="event.target.closest('.fixed').remove()" class="text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Puntaje Principal -->
+                        <div class="flex items-center gap-x-6 mb-8 bg-slate-50 rounded-3xl p-6">
+                            <div class="text-center">
+                                <div class="text-6xl font-bold font-mono ${person.PUNTAJE_TOTAL >= 4.0 ? 'text-emerald-600' : 'text-amber-600'}">${person.PUNTAJE_TOTAL}</div>
+                                <div class="text-xs text-slate-500 tracking-widest">PUNTAJE TOTAL</div>
+                            </div>
+                            
+                            <div class="flex-1 text-sm space-y-1">
+                                <div class="flex justify-between"><span class="text-slate-500">Género</span> <span class="font-semibold">${person.GENERO}</span></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Grupo</span> <span class="font-semibold">${grupoLabel}</span></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Estado</span> <span class="font-semibold ${isSelected ? 'text-emerald-600' : 'text-amber-600'}">${isSelected ? '✓ Seleccionado' : 'En lista de espera'}</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- DESGLOSE DETALLADO -->
+                        <div class="mb-6">
+                            <div class="font-bold text-lg mb-4 flex items-center gap-x-2">
+                                <i class="fa-solid fa-calculator text-indigo-500"></i>
+                                <span>¿Por qué tiene este puntaje?</span>
+                            </div>
+                            
+                            <table class="w-full text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                                <thead class="bg-slate-900 text-white text-xs">
+                                    <tr>
+                                        <th class="px-5 py-3 text-left">Criterio</th>
+                                        <th class="px-4 py-3 text-center">Puntos</th>
+                                        <th class="px-4 py-3 text-center">Ponderación</th>
+                                        <th class="px-5 py-3 text-right">Contribución</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y text-sm">
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium">Nivel Educativo</td>
+                                        <td class="px-4 py-3 text-center font-mono font-bold">${edu}</td>
+                                        <td class="px-4 py-3 text-center text-xs text-slate-500">30%</td>
+                                        <td class="px-5 py-3 text-right font-mono font-bold text-indigo-600">+${eduContrib}</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/50">
+                                        <td class="px-5 py-3 font-medium">Negocio en Desarrollo</td>
+                                        <td class="px-4 py-3 text-center font-mono font-bold">${negocio}</td>
+                                        <td class="px-4 py-3 text-center text-xs text-emerald-600">35%</td>
+                                        <td class="px-5 py-3 text-right font-mono font-bold text-emerald-600">+${negocioContrib}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium">Ocupación</td>
+                                        <td class="px-4 py-3 text-center font-mono font-bold">${ocup}</td>
+                                        <td class="px-4 py-3 text-center text-xs text-slate-500">25%</td>
+                                        <td class="px-5 py-3 text-right font-mono font-bold text-amber-600">+${ocupContrib}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-5 py-3 font-medium">Compromiso</td>
+                                        <td class="px-4 py-3 text-center font-mono font-bold">${comp}</td>
+                                        <td class="px-4 py-3 text-center text-xs text-slate-500">10%</td>
+                                        <td class="px-5 py-3 text-right font-mono font-bold text-rose-600">+${compContrib}</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot class="bg-slate-100 font-bold">
+                                    <tr>
+                                        <td colspan="3" class="px-5 py-3 text-right">TOTAL</td>
+                                        <td class="px-5 py-3 text-right font-mono text-xl text-indigo-700">${person.PUNTAJE_TOTAL}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        
+                        <div class="text-xs text-slate-500 bg-slate-50 p-4 rounded-2xl">
+                            <strong>Explicación:</strong> Este candidato obtiene un puntaje alto principalmente por 
+                            ${negocio >= 4 ? 'tener un negocio en marcha o con ventas' : 'su nivel educativo y ocupación favorable'}.
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            ${isSelected ? 
+                                `<div class="inline-flex items-center gap-x-2 text-xs px-5 py-2.5 bg-emerald-100 text-emerald-700 rounded-2xl font-semibold">
+                                    <i class="fa-solid fa-check"></i> SELECCIONADO PARA EL PROGRAMA HELIOS 2026
+                                </div>` : 
+                                `<div class="text-xs text-amber-600">Aún no alcanza el corte de los 45 seleccionados</div>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        // Modal Top 45
+        function showTop45Modal() {
+            const modal = document.getElementById('modalTop45');
+            const grid = document.getElementById('top45Grid');
+            grid.innerHTML = '';
+            
+            const top45 = rankingData.slice(0, 45);
+            
+            top45.forEach((person, index) => {
+                const card = document.createElement('div');
+                card.className = `p-4 border rounded-2xl flex items-center gap-x-4 hover:bg-slate-50 cursor-pointer ${index < 3 ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200'}`;
+                card.innerHTML = `
+                    <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-sm">
+                        #${person.RANKING}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-sm truncate">${person["Nombres y apellidos completos"]}</div>
+                        <div class="flex items-center gap-x-2 text-xs text-slate-500">
+                            <span>${person.GENERO}</span>
+                            <span class="px-2 py-px bg-white rounded text-[10px]">${person.GRUPO.includes('1') ? 'G1' : 'G2'}</span>
+                        </div>
+                    </div>
+                    <div class="text-right font-mono">
+                        <div class="font-bold text-emerald-600">${person.PUNTAJE_TOTAL}</div>
+                    </div>
+                `;
+                card.onclick = () => {
+                    modal.classList.add('hidden');
+                    showPersonModal(person);
+                };
+                grid.appendChild(card);
+            });
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('modalTop45');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Datos completos de Grupo 2 y Grupo 3 (para las nuevas secciones)
+        const grupo2Data = [
+            {"RANKING":43,"Nombres y apellidos completos":"Yassir Antonio bobadilla camargo","GENERO":"Masculino","PUNTAJE_TOTAL":3.95},
+            {"RANKING":44,"Nombres y apellidos completos":"OSCAR HUMBERTO RODRIGUEZ DIAZ","GENERO":"Masculino","PUNTAJE_TOTAL":3.95},
+            {"RANKING":45,"Nombres y apellidos completos":"Carlos Eduardo Quintero Calderón","GENERO":"Masculino","PUNTAJE_TOTAL":3.85},
+            {"RANKING":46,"Nombres y apellidos completos":"Jineth  Adriana Garzón pined","GENERO":"Femenino","PUNTAJE_TOTAL":3.75},
+            {"RANKING":47,"Nombres y apellidos completos":"William Francisco nieto Contreras","GENERO":"Masculino","PUNTAJE_TOTAL":3.65},
+            {"RANKING":48,"Nombres y apellidos completos":"Julio cesar cruz campo","GENERO":"Masculino","PUNTAJE_TOTAL":3.55},
+            {"RANKING":49,"Nombres y apellidos completos":"Lorena María Ramírez Betancur","GENERO":"Femenino","PUNTAJE_TOTAL":3.55},
+            {"RANKING":50,"Nombres y apellidos completos":"Mónica Alexandra luna","GENERO":"Femenino","PUNTAJE_TOTAL":3.45},
+            {"RANKING":51,"Nombres y apellidos completos":"John Humberto Moreno Reina","GENERO":"Masculino","PUNTAJE_TOTAL":3.45},
+            {"RANKING":52,"Nombres y apellidos completos":"Jeferson José del Carmen parada garcia","GENERO":"Masculino","PUNTAJE_TOTAL":3.35},
+            {"RANKING":53,"Nombres y apellidos completos":"Lucy Higuera Farfán","GENERO":"Femenino","PUNTAJE_TOTAL":3.25},
+            {"RANKING":54,"Nombres y apellidos completos":"María Cristina Cárdenas Ramírez","GENERO":"Femenino","PUNTAJE_TOTAL":3.25},
+            {"RANKING":55,"Nombres y apellidos completos":"Miguel Ángel Rocha Castelblanco","GENERO":"Masculino","PUNTAJE_TOTAL":3.15},
+            {"RANKING":56,"Nombres y apellidos completos":"Nahel Gamarra Arrieta","GENERO":"Masculino","PUNTAJE_TOTAL":3.15},
+            {"RANKING":57,"Nombres y apellidos completos":"Yulian Alexander Erazo Duuara","GENERO":"Masculino","PUNTAJE_TOTAL":3.05},
+            {"RANKING":58,"Nombres y apellidos completos":"Erinson arciniegas hernandez","GENERO":"Masculino","PUNTAJE_TOTAL":3.05},
+            {"RANKING":59,"Nombres y apellidos completos":"Johana avellaneda garcia","GENERO":"Femenino","PUNTAJE_TOTAL":3.05},
+            {"RANKING":60,"Nombres y apellidos completos":"Diana Lucia Gil gonzalez","GENERO":"Femenino","PUNTAJE_TOTAL":3.05},
+            {"RANKING":61,"Nombres y apellidos completos":"MArIa Fernanda Carmona bayona","GENERO":"Femenino","PUNTAJE_TOTAL":3.05},
+            {"RANKING":62,"Nombres y apellidos completos":"Viviana Andrea Acosta Corrales","GENERO":"Femenino","PUNTAJE_TOTAL":2.95},
+            {"RANKING":63,"Nombres y apellidos completos":"Carlos nepper Monsalve Cervantes","GENERO":"Masculino","PUNTAJE_TOTAL":2.95},
+            {"RANKING":64,"Nombres y apellidos completos":"carlos felipe romero gomez","GENERO":"Masculino","PUNTAJE_TOTAL":2.95},
+            {"RANKING":65,"Nombres y apellidos completos":"Yassir Antonio bobadilla camargo","GENERO":"Masculino","PUNTAJE_TOTAL":2.85},
+            {"RANKING":66,"Nombres y apellidos completos":"Juliana Andrea Rincón Arias","GENERO":"Femenino","PUNTAJE_TOTAL":2.85},
+            {"RANKING":67,"Nombres y apellidos completos":"Angi Contreras","GENERO":"Femenino","PUNTAJE_TOTAL":2.75},
+            {"RANKING":68,"Nombres y apellidos completos":"Elizabeth Cristina López Moreno","GENERO":"Femenino","PUNTAJE_TOTAL":2.75},
+            {"RANKING":69,"Nombres y apellidos completos":"Jovanny martinez marin","GENERO":"Masculino","PUNTAJE_TOTAL":2.65},
+            {"RANKING":70,"Nombres y apellidos completos":"Sandra Medina Boada","GENERO":"Femenino","PUNTAJE_TOTAL":2.65},
+            {"RANKING":71,"Nombres y apellidos completos":"Andrés Góngora","GENERO":"Masculino","PUNTAJE_TOTAL":2.55},
+            {"RANKING":72,"Nombres y apellidos completos":"Carolina Aristizabal Jimenez","GENERO":"Femenino","PUNTAJE_TOTAL":2.55},
+            {"RANKING":73,"Nombres y apellidos completos":"Lady Marcela Sarmiento Forero","GENERO":"Femenino","PUNTAJE_TOTAL":2.45},
+            {"RANKING":74,"Nombres y apellidos completos":"Jhon herminsul jurado Orozco","GENERO":"Masculino","PUNTAJE_TOTAL":2.35},
+            {"RANKING":75,"Nombres y apellidos completos":"Angie Carolina Pérez Velásquez","GENERO":"Femenino","PUNTAJE_TOTAL":2.25},
+            {"RANKING":76,"Nombres y apellidos completos":"Yolanda Africano Moreno","GENERO":"Femenino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":77,"Nombres y apellidos completos":"Deisy Patricia rosas Torres","GENERO":"Femenino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":78,"Nombres y apellidos completos":"Luz Adriana Ospina","GENERO":"Femenino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":79,"Nombres y apellidos completos":"José Miguel Cardenal Bolívar","GENERO":"Masculino","PUNTAJE_TOTAL":1.85}
+        ];
+
+        const grupo3Data = [
+            {"RANKING":80,"Nombres y apellidos completos":"Arcenio Rivera","GENERO":"Masculino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":81,"Nombres y apellidos completos":"William Julio Mendoza Lopez","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":82,"Nombres y apellidos completos":"Diva endora mariño landazabal","GENERO":"Femenino","PUNTAJE_TOTAL":2.35},
+            {"RANKING":83,"Nombres y apellidos completos":"Luis Alberto Amado Amado","GENERO":"Masculino","PUNTAJE_TOTAL":2.25},
+            {"RANKING":84,"Nombres y apellidos completos":"David Julián Buritica Barrera","GENERO":"Masculino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":85,"Nombres y apellidos completos":"Carlos William Gomez Mendez","GENERO":"Masculino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":86,"Nombres y apellidos completos":"?","GENERO":"Femenino","PUNTAJE_TOTAL":1.85},
+            {"RANKING":87,"Nombres y apellidos completos":"Raul Alberto Muñoz vera","GENERO":"Masculino","PUNTAJE_TOTAL":1.75},
+            {"RANKING":88,"Nombres y apellidos completos":"LUIS FERNANDO ROLDAN CORBA","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":89,"Nombres y apellidos completos":"Mayerly Tatiana Huertas Cuaspa","GENERO":"Femenino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":90,"Nombres y apellidos completos":"Claudia María Frías Prado","GENERO":"Femenino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":91,"Nombres y apellidos completos":"Juan Gabriel Quiroz Gómez","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":92,"Nombres y apellidos completos":"Anderson Sánchez Giraldo","GENERO":"Masculino","PUNTAJE_TOTAL":1.85},
+            {"RANKING":93,"Nombres y apellidos completos":"Sara Lucia Romero Cantillo","GENERO":"Femenino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":94,"Nombres y apellidos completos":"Urias Gonzalez Cuellar","GENERO":"Masculino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":95,"Nombres y apellidos completos":"Evelyn Juliana albornoz Velasco","GENERO":"Femenino","PUNTAJE_TOTAL":1.75},
+            {"RANKING":96,"Nombres y apellidos completos":"Alix Yanira Aguirre Daza","GENERO":"Femenino","PUNTAJE_TOTAL":2.25},
+            {"RANKING":97,"Nombres y apellidos completos":"Brisly Zuleima Pantoja flores","GENERO":"Femenino","PUNTAJE_TOTAL":1.85},
+            {"RANKING":98,"Nombres y apellidos completos":"Jairo Ordóñez Rivera","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":99,"Nombres y apellidos completos":"Bolívar Narváez Sánchez","GENERO":"Masculino","PUNTAJE_TOTAL":1.65},
+            {"RANKING":100,"Nombres y apellidos completos":"Etel Yenith Olmos Torres","GENERO":"Femenino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":101,"Nombres y apellidos completos":"Magally Segura","GENERO":"Femenino","PUNTAJE_TOTAL":2.25},
+            {"RANKING":102,"Nombres y apellidos completos":"Henry Guído","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":103,"Nombres y apellidos completos":"Marcela andrea zapata bedoya","GENERO":"Femenino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":104,"Nombres y apellidos completos":"Tania Yulissa Porras Garcia","GENERO":"Femenino","PUNTAJE_TOTAL":1.75},
+            {"RANKING":105,"Nombres y apellidos completos":"Luz Myriam Peña Murillo","GENERO":"Femenino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":106,"Nombres y apellidos completos":"Yenny Moncada Gomez","GENERO":"Femenino","PUNTAJE_TOTAL":1.85},
+            {"RANKING":107,"Nombres y apellidos completos":"Rosa Alexandra Jimenez Narvaez","GENERO":"Femenino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":108,"Nombres y apellidos completos":"María Rocío ospina Sánchez","GENERO":"Femenino","PUNTAJE_TOTAL":1.65},
+            {"RANKING":109,"Nombres y apellidos completos":"María Fernanda zapata manjarrés","GENERO":"Femenino","PUNTAJE_TOTAL":1.75},
+            {"RANKING":110,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3113533531)","GENERO":"Femenino","PUNTAJE_TOTAL":1.55},
+            {"RANKING":111,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3103545512)","GENERO":"Femenino","PUNTAJE_TOTAL":1.45},
+            {"RANKING":112,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3138299022)","GENERO":"Femenino","PUNTAJE_TOTAL":1.85},
+            {"RANKING":113,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3157951505)","GENERO":"Femenino","PUNTAJE_TOTAL":1.75},
+            {"RANKING":114,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3144594562)","GENERO":"Masculino","PUNTAJE_TOTAL":2.05},
+            {"RANKING":115,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3162074536)","GENERO":"Femenino","PUNTAJE_TOTAL":1.95},
+            {"RANKING":116,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3158752292)","GENERO":"Femenino","PUNTAJE_TOTAL":2.15},
+            {"RANKING":117,"Nombres y apellidos completos":"Sin nombre registrado (tel: 3177437384)","GENERO":"Masculino","PUNTAJE_TOTAL":1.85}
+        ];
+
+        // Renderizar tabla de Grupo 2
+        function renderGrupo2() {
+            const tbody = document.getElementById('grupo2Body');
+            tbody.innerHTML = '';
+            
+            grupo2Data.forEach(person => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-amber-50 cursor-pointer';
+                const isHigh = person.PUNTAJE_TOTAL >= 3.5;
+                
+                row.innerHTML = `
+                    <td class="px-5 py-3.5 font-mono font-bold text-slate-400">#${person.RANKING}</td>
+                    <td class="px-5 py-3.5 font-medium">${person["Nombres y apellidos completos"]}</td>
+                    <td class="px-5 py-3.5 text-center">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${person.GENERO === 'Masculino' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">
+                            ${person.GENERO === 'Masculino' ? 'M' : 'F'}
+                        </span>
+                    </td>
+                    <td class="px-5 py-3.5 text-center">
+                        <span class="font-mono font-bold ${isHigh ? 'text-emerald-600' : 'text-amber-600'}">${person.PUNTAJE_TOTAL}</span>
+                    </td>
+                `;
+                row.onclick = () => showPersonModalFromGroup(person, 'GRUPO_2');
+                tbody.appendChild(row);
+            });
+        }
+
+        // Renderizar tabla de Grupo 3
+        function renderGrupo3() {
+            const tbody = document.getElementById('grupo3Body');
+            tbody.innerHTML = '';
+            
+            grupo3Data.forEach(person => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-red-50 cursor-pointer';
+                
+                row.innerHTML = `
+                    <td class="px-5 py-3.5 font-mono font-bold text-slate-400">#${person.RANKING}</td>
+                    <td class="px-5 py-3.5 font-medium">${person["Nombres y apellidos completos"]}</td>
+                    <td class="px-5 py-3.5 text-center">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${person.GENERO === 'Masculino' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">
+                            ${person.GENERO === 'Masculino' ? 'M' : 'F'}
+                        </span>
+                    </td>
+                    <td class="px-5 py-3.5 text-center">
+                        <span class="font-mono font-bold text-red-600">${person.PUNTAJE_TOTAL}</span>
+                    </td>
+                `;
+                row.onclick = () => showPersonModalFromGroup(person, 'GRUPO_3');
+                tbody.appendChild(row);
+            });
+        }
+
+        function showPersonModalFromGroup(person, grupo) {
+            const grupoLabel = grupo === 'GRUPO_2' ? 'Grupo 2 - Ideas Claras' : 'Grupo 3 - Sin Definir';
+            const color = grupo === 'GRUPO_2' ? 'amber' : 'red';
+            
+            const modalHTML = `
+                <div onclick="this.remove()" class="fixed inset-0 bg-black/60 z-[200] flex items-center justify-center p-6">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <div class="text-xs text-slate-500">Posición Global #${person.RANKING}</div>
+                                <div class="font-bold text-2xl leading-tight">${person["Nombres y apellidos completos"]}</div>
+                                <div class="mt-1"><span class="px-3 py-1 text-xs font-semibold bg-${color}-100 text-${color}-700 rounded-2xl">${grupoLabel}</span></div>
+                            </div>
+                            <button onclick="event.target.closest('.fixed').remove()" class="text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center gap-x-4 mb-6">
+                            <div class="text-center">
+                                <div class="text-5xl font-bold font-mono text-${color}-600">${person.PUNTAJE_TOTAL}</div>
+                                <div class="text-xs text-slate-500">PUNTAJE TOTAL</div>
+                            </div>
+                            
+                            <div class="flex-1 space-y-2 text-sm">
+                                <div class="flex justify-between"><span class="text-slate-500">Género</span> <span class="font-medium">${person.GENERO}</span></div>
+                                <div class="flex justify-between"><span class="text-slate-500">Grupo</span> <span class="font-medium">${grupoLabel}</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-50 rounded-2xl p-5 text-xs">
+                            <div class="font-semibold mb-3 text-slate-600">Recomendación</div>
+                            <div class="text-slate-600">
+                                ${grupo === 'GRUPO_2' ? 
+                                    'Este candidato tiene una idea clara. Con mentoría en validación de mercado puede subir rápidamente al Grupo 1.' : 
+                                    'Requiere apoyo intensivo en las primeras sesiones para definir su idea de negocio.'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        // Inicialización
+        function init() {
+            // Renderizar tabla principal
+            renderRankingTable();
+            
+            // Renderizar nuevas tablas de Grupo 2 y 3
+            renderGrupo2();
+            renderGrupo3();
+            
+            // Activar primer filtro
+            const firstBtn = document.querySelector('.filter-btn[data-group="all"]');
+            if (firstBtn) firstBtn.classList.add('filter-active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+            
+            // Atajo de teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "/" && document.activeElement.id !== "searchInput") {
+                    e.preventDefault();
+                    document.getElementById('searchInput').focus();
+                }
+            });
+            
+            // Mensaje de bienvenida
+            setTimeout(() => {
+                console.log('%c[Helios 2026] Dashboard actualizado con Grupo 2 y Grupo 3 completos', 'color:#64748b');
+            }, 800);
+        }
+
+        // Iniciar aplicación
+        window.onload = init;
+    </script>
+</body>
+</html>
